@@ -2,39 +2,89 @@
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>印尼大小事即時看板</title>
+    <title>印尼情報中心</title>
     <style>
-        body { font-family: sans-serif; background-color: #121212; color: #e0e0e0; margin: 0; padding: 15px; }
-        .container { max-width: 500px; margin: auto; }
-        header { text-align: center; padding: 20px 0; border-bottom: 1px solid #333; margin-bottom: 20px; }
-        h1 { color: #ffffff; font-size: 1.5rem; }
-        .news-card { background: #1e1e1e; padding: 15px; margin-bottom: 12px; border-radius: 10px; border-left: 4px solid #444; }
-        .special-tulungagung { 
-            border-left: 4px solid #ff4d4d; 
-            background-color: #2d1616; 
-            animation: pulse-red 2s infinite;
+        body {
+            background-color: #0b0e14;
+            color: #e2e8f0;
+            font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
-        .tag { color: #ff4d4d; font-weight: bold; margin-right: 5px; }
-        .date { font-size: 0.8rem; color: #888; display: block; margin-top: 5px; }
-        @keyframes pulse-red {
-            0% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.4); }
-            70% { box-shadow: 0 0 0 10px rgba(255, 77, 77, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); }
+        h1 {
+            color: #00d2ff;
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+        .category-box {
+            background: #1a202c;
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid #2d3748;
+        }
+        .category-title {
+            color: #f72585;
+            font-size: 1.5rem;
+            border-left: 5px solid #f72585;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+        .news-card {
+            background: #2d3748;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border-left: 4px solid #4cc9f0;
+        }
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            background: #364152;
+        }
+        .news-tag {
+            background: #4a5568;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 5px;
+            color: #cbd5e0;
+            margin-right: 8px;
+        }
+        .time {
+            font-size: 0.8rem;
+            color: #a0aec0;
         }
     </style>
 </head>
 <body>
+    <h1>🇮🇩 印尼情報中心</h1>
     <div class="container">
-        <header><h1>🇮🇩 印尼大小事看板</h1></header>
-        <div id="content">
-            <div class="news-card special-tulungagung">
-                <span class="tag">⁉️</span> 圖隆阿貢今日焦點：特別標記功能已啟動
-                <span class="date">2026-04-03</span>
-            </div>
+        <div class="category-box">
+            <div class="category-title">📍 圖隆阿貢專區</div>
             <div class="news-card">
-                歡迎使用印尼資訊看板系統
-                <span class="date">2026-04-03</span>
+                <span class="news-tag">即時</span>
+                <span class="time">2026-04-12</span>
+                <p>等待最新消息中...（只要收到 IFTTT 通知，就來這裡手動新增喔！）</p>
+            </div>
+        </div>
+        <div class="category-box">
+            <div class="category-title">🌍 印尼焦點新聞</div>
+            <div class="news-card">
+                <span class="news-tag">焦點</span>
+                <span class="time">2026-04-12</span>
+                <p>目前全印尼情勢穩定，隨時準備迎接新消息。</p>
             </div>
         </div>
     </div>
